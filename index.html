@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#111">
+<title>CA Tracker</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#111;color:#e8e8e8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;min-height:100vh}
+.app{max-width:430px;margin:0 auto;padding:10px 10px 76px}
+.hero{background:#1a1a1a;border-radius:18px;padding:18px 14px 14px;margin-bottom:9px;border:0.5px solid #2a2a2a;text-align:center}
+.elabel{font-size:10px;color:#555;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.cnum{font-size:60px;font-weight:700;color:#fff;line-height:1;letter-spacing:-2px}
+.cunit{font-size:11px;color:#555;letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+.tdate{font-size:12px;color:#777;margin-top:8px}
+.ppill{display:inline-flex;align-items:center;gap:5px;background:#1b2e1f;color:#4ade80;border-radius:20px;font-size:10px;padding:4px 12px;margin-top:8px;border:0.5px solid #2a4a2e}
+.pdot{width:6px;height:6px;border-radius:50%;background:#4ade80;flex-shrink:0}
+.quote{background:#161616;border-left:3px solid #2a2a2a;border-radius:0 10px 10px 0;padding:9px 12px;margin-bottom:9px;font-size:12px;color:#777;font-style:italic;line-height:1.5}
+.card{background:#1a1a1a;border-radius:18px;padding:14px;margin-bottom:9px;border:0.5px solid #252525}
+.slabel{font-size:10px;color:#555;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+.trow{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.tsubj{font-size:20px;font-weight:700;color:#fff}
+.tlec{font-size:13px;color:#555;margin-top:3px}
+.sbadge{background:#1e1e1e;border:0.5px solid #2a2a2a;border-radius:10px;padding:7px 10px;text-align:center;flex-shrink:0}
+.sfire{font-size:16px;line-height:1}
+.snum{font-size:15px;font-weight:700;color:#f97316;line-height:1.2}
+.slbl2{font-size:9px;color:#444;text-transform:uppercase;letter-spacing:1px}
+.mbtn{width:100%;padding:15px;border-radius:13px;border:none;font-size:15px;font-weight:700;cursor:pointer;transition:transform 0.1s;letter-spacing:0.2px}
+.mbtn:active{transform:scale(0.97)}
+.mbtn.pending{background:#1b3322;color:#4ade80;border:1.5px solid #2a5a36}
+.mbtn.met{background:#2a4a32;color:#86efac;border:1.5px solid #3a6a44}
+.mbtn.extra{background:#1b2433;color:#60a5fa;border:1.5px solid #2a3d5a}
+.ubtn{width:100%;background:transparent;border:0.5px solid #252525;border-radius:10px;padding:9px;font-size:12px;color:#555;cursor:pointer;margin-top:7px}
+.enote{background:#1b2433;border-radius:9px;padding:7px 12px;font-size:12px;color:#60a5fa;margin-top:7px;text-align:center}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:9px}
+.sc{background:#1a1a1a;border-radius:13px;padding:13px 11px;border:0.5px solid #252525}
+.sv{font-size:22px;font-weight:700;color:#fff;line-height:1}
+.sl{font-size:10px;color:#444;margin-top:4px}
+.g{color:#4ade80}.a{color:#fbbf24}.r{color:#f87171}.b{color:#60a5fa}
+.srow{margin-bottom:14px}.srow:last-child{margin-bottom:0}
+.stop{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.sname{font-size:14px;font-weight:600;color:#e0e0e0}
+.scnt{font-size:12px;color:#555}
+.spct{font-size:10px;color:#333;margin-top:1px;text-align:right}
+.bbg{background:#1e1e1e;border-radius:4px;height:7px;overflow:hidden}
+.bf{height:100%;border-radius:4px;transition:width 0.5s ease}
+.bafm{background:#818cf8}.baudit{background:#34d399}.bdt{background:#fbbf24}.bidt{background:#f472b6}
+.snext{font-size:10px;color:#333;margin-top:3px}
+.prow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:0.5px solid #1e1e1e}
+.prow:last-child{border-bottom:none}
+.pl{font-size:13px;color:#555}.pv{font-size:13px;font-weight:600;color:#e0e0e0;text-align:right}
+.ms{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:0.5px solid #1e1e1e}
+.ms:last-child{border-bottom:none}
+.msdot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.msi{flex:1}.mst{font-size:13px;color:#e0e0e0;font-weight:500}.msd{font-size:11px;color:#444;margin-top:1px}
+.msb{font-size:10px;padding:3px 9px;border-radius:9px;font-weight:600}
+.msb.done{background:#1b3322;color:#4ade80}.msb.pending{background:#1e1e1e;color:#444}
+.bnav{position:fixed;bottom:0;left:0;right:0;background:#161616;border-top:0.5px solid #1e1e1e;display:flex;z-index:50}
+.nb{flex:1;padding:11px 4px 9px;border:none;background:transparent;color:#444;font-size:9px;letter-spacing:0.5px;text-transform:uppercase;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nb.active{color:#4ade80}.ni{font-size:19px;line-height:1}
+.pg{display:none}.pg.active{display:block}
+.il{font-size:12px;color:#555;margin-bottom:5px;margin-top:12px}
+.inp{width:100%;background:#1e1e1e;border:0.5px solid #2a2a2a;border-radius:10px;padding:12px 13px;color:#e8e8e8;font-size:15px;outline:none}
+.inp:focus{border-color:#4ade80}
+.sbtn{width:100%;margin-top:14px;padding:14px;border-radius:13px;border:none;font-size:15px;font-weight:700;cursor:pointer}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:100;align-items:flex-end;justify-content:center}
+.ov.open{display:flex}
+.sh{background:#1a1a1a;border-radius:22px 22px 0 0;padding:22px 18px 38px;width:100%;border-top:0.5px solid #2a2a2a}
+.sht{font-size:16px;font-weight:700;color:#fff;margin-bottom:4px}
+.shs{font-size:13px;color:#555;margin-bottom:14px}
+.shc{float:right;font-size:22px;color:#333;cursor:pointer;line-height:1}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="pg active" id="pg-home">
+  <div class="hero">
+    <div class="elabel">CA Exam Countdown</div>
+    <div class="cnum" id="dL">—</div>
+    <div class="cunit">days left</div>
+    <div class="tdate" id="tD">—</div>
+    <div class="ppill"><div class="pdot" id="pDot"></div><span id="pTxt">—</span></div>
+  </div>
+  <div class="quote" id="qBox">—</div>
+  <div class="card">
+    <div class="slabel">Today's lecture</div>
+    <div class="trow">
+      <div><div class="tsubj" id="tSub">—</div><div class="tlec" id="tLec">—</div></div>
+      <div class="sbadge"><div class="sfire">🔥</div><div class="snum" id="stk">0</div><div class="slbl2">streak</div></div>
+    </div>
+    <button class="mbtn pending" id="mBtn" onclick="markDone()">✓ Mark lecture done</button>
+    <button class="ubtn" id="uBtn" onclick="undoDone()" style="display:none">↩ Undo last</button>
+    <div class="enote" id="eNote" style="display:none"></div>
+  </div>
+  <div class="sgrid">
+    <div class="sc"><div class="sv" id="sDT">0</div><div class="sl">Done today</div></div>
+    <div class="sc"><div class="sv b" id="sTgt">1</div><div class="sl">Target today</div></div>
+    <div class="sc"><div class="sv" id="sWk">0</div><div class="sl">This week</div></div>
+    <div class="sc"><div class="sv" id="sSt">—</div><div class="sl">Schedule</div></div>
+  </div>
+</div>
+<div class="pg" id="pg-progress">
+  <div class="card" style="margin-top:8px">
+    <div class="slabel">Subject progress</div>
+    <div class="srow">
+      <div class="stop"><span class="sname">AFM</span><div><div class="scnt" id="afmC">0/72</div><div class="spct" id="afmP">0%</div></div></div>
+      <div class="bbg"><div class="bf bafm" id="afmB" style="width:0%"></div></div>
+      <div class="snext" id="afmN">Next: L-7 → L-78</div>
+    </div>
+    <div class="srow">
+      <div class="stop"><span class="sname">Audit</span><div><div class="scnt" id="audC">0/65</div><div class="spct" id="audP">0%</div></div></div>
+      <div class="bbg"><div class="bf baudit" id="audB" style="width:0%"></div></div>
+      <div class="snext" id="audN">Next: L-1 → L-65</div>
+    </div>
+    <div class="srow">
+      <div class="stop"><span class="sname">Direct Tax</span><div><div class="scnt" id="dtC">0/85</div><div class="spct" id="dtP">0%</div></div></div>
+      <div class="bbg"><div class="bf bdt" id="dtB" style="width:0%"></div></div>
+      <div class="snext">Next: L-1 → L-85</div>
+    </div>
+    <div class="srow">
+      <div class="stop"><span class="sname">IDT</span><div><div class="scnt" id="idtC">0/45</div><div class="spct" id="idtP">0%</div></div></div>
+      <div class="bbg"><div class="bf bidt" id="idtB" style="width:0%"></div></div>
+      <div class="snext">Next: L-1 → L-45</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="slabel">Live projections</div>
+    <div class="prow"><span class="pl">Lectures remaining</span><span class="pv" id="prR">267</span></div>
+    <div class="prow"><span class="pl">Days needed</span><span class="pv" id="prD">—</span></div>
+    <div class="prow"><span class="pl">Finish date</span><span class="pv g" id="prF">—</span></div>
+    <div class="prow"><span class="pl">Revision days</span><span class="pv" id="prRv">—</span></div>
+    <div class="prow"><span class="pl">Phase 2 begins</span><span class="pv" id="prP2">—</span></div>
+  </div>
+  <div class="card">
+    <div class="slabel">Milestones</div>
+    <div id="msList"></div>
+  </div>
+</div>
+<div class="pg" id="pg-settings">
+  <div class="card" style="margin-top:8px">
+    <div class="slabel">Edit progress manually</div>
+    <div class="il">AFM done (max 72, starts at L-7)</div><input class="inp" type="number" id="eA" min="0" max="72" placeholder="0">
+    <div class="il">Audit done (max 65)</div><input class="inp" type="number" id="eAu" min="0" max="65" placeholder="0">
+    <div class="il">Direct Tax done (max 85)</div><input class="inp" type="number" id="eDt" min="0" max="85" placeholder="0">
+    <div class="il">IDT done (max 45)</div><input class="inp" type="number" id="eId" min="0" max="45" placeholder="0">
+    <button class="sbtn" onclick="saveEdit()" style="background:#1b3322;color:#4ade80;border:1.5px solid #2a5a36">Save progress</button>
+  </div>
+  <div class="card">
+    <div class="slabel">Reset</div>
+    <p style="font-size:13px;color:#444;margin-bottom:12px;line-height:1.6">Clears all saved data permanently.</p>
+    <button class="sbtn" onclick="openReset()" style="background:#2a1515;color:#f87171;border:1.5px solid #4a2222">Reset all progress</button>
+  </div>
+</div>
+</div>
+<div class="bnav">
+  <button class="nb active" id="nb-home" onclick="goP('home')"><span class="ni">🏠</span>Home</button>
+  <button class="nb" id="nb-progress" onclick="goP('progress')"><span class="ni">📊</span>Progress</button>
+  <button class="nb" id="nb-settings" onclick="goP('settings')"><span class="ni">⚙️</span>Settings</button>
+</div>
+<div class="ov" id="rstOv">
+  <div class="sh">
+    <div class="shc" onclick="closeReset()">×</div>
+    <div class="sht">Reset everything?</div>
+    <div class="shs">All progress deleted permanently.</div>
+    <button class="sbtn" onclick="confirmReset()" style="background:#2a1515;color:#f87171;border:1.5px solid #4a2222">Yes, reset all</button>
+    <button class="sbtn" onclick="closeReset()" style="background:#1e1e1e;color:#555;border:0.5px solid #252525;margin-top:8px">Cancel</button>
+  </div>
+</div>
+<script>
+const EXAM=new Date('2027-05-01');
+const SUBS=[{key:'afm',name:'AFM',total:72,startL:7,endL:78,color:'#818cf8'},{key:'audit',name:'Audit',total:65,startL:1,endL:65,color:'#34d399'},{key:'dt',name:'Direct Tax',total:85,startL:1,endL:85,color:'#fbbf24'},{key:'idt',name:'IDT',total:45,startL:1,endL:45,color:'#f472b6'}];
+const P1=117,TOT=267;
+const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const QQ=["Success is small efforts repeated every day.","Don't watch the clock — keep going.","Every lecture today is one less worry tomorrow.","Discipline is choosing what you want MOST.","It always seems impossible until it's done.","Your future self is watching. Make them proud.","Consistency beats intensity. Show up daily.","CA is hard. That's why YOU will clear it.","One lecture a day keeps the backlog away.","Pain of discipline < pain of regret.","You didn't come this far to only come this far.","Push yourself — no one else will.","Progress, not perfection. Just keep moving.","Every expert was once a beginner who refused to quit."];
+const DEF={afm:0,audit:0,dt:0,idt:0,td:0,ld:'',wd:0,ws:'',st:0,lsd:''};
+let S={...DEF};
+const ts=()=>new Date().toDateString();
+const wks=()=>{const d=new Date();d.setDate(d.getDate()-d.getDay());return d.toDateString();};
+const dd=(a,b)=>Math.round((b-a)/86400000);
+const ad=(d,n)=>{const r=new Date(d);r.setDate(r.getDate()+n);return r;};
+const fd=d=>DN[d.getDay()]+', '+d.getDate()+' '+MN[d.getMonth()]+' '+d.getFullYear();
+const fs=d=>d.getDate()+' '+MN[d.getMonth()]+' '+d.getFullYear();
+const tot=()=>S.afm+S.audit+S.dt+S.idt;
+const ph=()=>tot()<P1?1:2;
+const tgt=()=>ph()===1?1:2;
+function getCur(){let r=tot();for(let s of SUBS){if(r<s.total)return{s,ld:r};r-=s.total;}return null;}
+function load(){try{const d=localStorage.getItem('ca5');if(d)S={...DEF,...JSON.parse(d)};}catch(e){}render();}
+function save(){try{localStorage.setItem('ca5',JSON.stringify(S));}catch(e){}}
+function render(){
+  const now=new Date(),t=ts(),w=wks();
+  if(S.ld!==t){S.td=0;S.ld=t;save();}
+  if(S.ws!==w){S.wd=0;S.ws=w;save();}
+  const total=tot(),p=ph(),tg=tgt(),dl=dd(now,EXAM);
+  document.getElementById('dL').textContent=dl;
+  document.getElementById('tD').textContent=fd(now);
+  document.getElementById('pTxt').textContent=p===1?'Phase 1 — Steady (1/day)':'Phase 2 — Sprint (2/day)';
+  document.getElementById('pDot').style.background=p===1?'#4ade80':'#60a5fa';
+  const qi=(now.getDate()+now.getMonth()*31)%QQ.length;
+  document.getElementById('qBox').textContent='"'+QQ[qi]+'"';
+  const cur=getCur();
+  if(cur){document.getElementById('tSub').textContent=cur.s.name;document.getElementById('tLec').textContent='Lecture '+(cur.s.startL+cur.ld)+' of '+cur.s.endL;}
+  else{document.getElementById('tSub').textContent='Syllabus complete!';document.getElementById('tLec').textContent='Time to revise 📚';}
+  document.getElementById('stk').textContent=S.st;
+  const btn=document.getElementById('mBtn');
+  if(!cur){btn.textContent='All done! Keep revising ✓';btn.className='mbtn met';}
+  else if(S.td===0){btn.textContent='✓ Mark lecture done';btn.className='mbtn pending';}
+  else if(S.td<tg){btn.textContent='✓ Mark done ('+S.td+'/'+tg+')';btn.className='mbtn pending';}
+  else{btn.textContent='✓ Target met! Do another?';btn.className='mbtn extra';}
+  document.getElementById('uBtn').style.display=S.td>0?'block':'none';
+  const en=document.getElementById('eNote');
+  if(S.td>tg){en.style.display='block';en.textContent='+'+(S.td-tg)+' extra today — finish date moved closer ✓';}
+  else en.style.display='none';
+  document.getElementById('sDT').textContent=S.td;
+  document.getElementById('sTgt').textContent=tg;
+  document.getElementById('sWk').textContent=S.wd;
+  const sd=new Date('2026-06-26'),dp=Math.max(0,dd(sd,now)),df=total-dp;
+  const ss=document.getElementById('sSt');
+  if(df>0){ss.textContent='+'+df;ss.className='sv g';}else if(df===0){ss.textContent='On track';ss.className='sv a';}else{ss.textContent=df+'';ss.className='sv r';}
+  document.getElementById('afmC').textContent=S.afm+'/72';document.getElementById('afmP').textContent=Math.round(S.afm/72*100)+'%';document.getElementById('afmB').style.width=Math.round(S.afm/72*100)+'%';
+  document.getElementById('audC').textContent=S.audit+'/65';document.getElementById('audP').textContent=Math.round(S.audit/65*100)+'%';document.getElementById('audB').style.width=Math.round(S.audit/65*100)+'%';
+  document.getElementById('dtC').textContent=S.dt+'/85';document.getElementById('dtP').textContent=Math.round(S.dt/85*100)+'%';document.getElementById('dtB').style.width=Math.round(S.dt/85*100)+'%';
+  document.getElementById('idtC').textContent=S.idt+'/45';document.getElementById('idtP').textContent=Math.round(S.idt/45*100)+'%';document.getElementById('idtB').style.width=Math.round(S.idt/45*100)+'%';
+  document.getElementById('afmN').textContent='Next: L-'+(7+S.afm)+' → L-78';
+  document.getElementById('audN').textContent='Next: L-'+(S.audit===0?1:1+S.audit)+' → L-65';
+  const rem=TOT-total,p1r=Math.max(0,P1-total),p2r=Math.max(0,rem-p1r),dn=Math.ceil(p1r+p2r*0.5),fd2=ad(now,dn),rv=dd(fd2,EXAM);
+  document.getElementById('prR').textContent=rem;
+  document.getElementById('prD').textContent=dn+' days';
+  document.getElementById('prF').textContent=fs(fd2);
+  const rvel=document.getElementById('prRv');rvel.textContent=rv>0?rv+' days':'Behind!';rvel.className='pv '+(rv>30?'g':rv>0?'a':'r');
+  document.getElementById('prP2').textContent=p===2?'Active now':fs(ad(now,p1r));
+  const ms=[
+    {t:'AFM complete',d:ad(new Date('2026-06-26'),72),c:'#818cf8',done:S.afm>=72},
+    {t:'Phase 2 begins (2/day)',d:ad(new Date('2026-06-26'),P1),c:'#60a5fa',done:total>=P1},
+    {t:'Audit complete',d:ad(new Date('2026-06-26'),137),c:'#34d399',done:S.audit>=65},
+    {t:'Direct Tax complete',d:ad(new Date('2026-06-26'),222),c:'#fbbf24',done:S.dt>=85},
+    {t:'IDT complete — Syllabus done!',d:fd2,c:'#f472b6',done:total>=TOT},
+    {t:'Exam day — 1 May 2027',d:EXAM,c:'#f87171',done:false}
+  ];
+  document.getElementById('msList').innerHTML=ms.map(m=>`<div class="ms"><div class="msdot" style="background:${m.c}"></div><div class="msi"><div class="mst">${m.t}</div><div class="msd">${fs(m.d)}</div></div><span class="msb ${m.done?'done':'pending'}">${m.done?'Done':'Pending'}</span></div>`).join('');
+  document.getElementById('eA').value=S.afm;document.getElementById('eAu').value=S.audit;document.getElementById('eDt').value=S.dt;document.getElementById('eId').value=S.idt;
+}
+function markDone(){
+  const cur=getCur();if(!cur)return;
+  S[cur.s.key]++;S.td++;S.wd++;
+  const t=ts(),y=new Date();y.setDate(y.getDate()-1);
+  if(S.lsd===y.toDateString()||S.st===0||S.lsd==='')S.st++;
+  else if(S.lsd!==t)S.st=1;
+  S.lsd=t;save();render();
+}
+function undoDone(){
+  if(S.td===0)return;
+  for(let i=SUBS.length-1;i>=0;i--){if(S[SUBS[i].key]>0){S[SUBS[i].key]--;break;}}
+  S.td=Math.max(0,S.td-1);S.wd=Math.max(0,S.wd-1);save();render();
+}
+function saveEdit(){
+  S.afm=Math.min(72,Math.max(0,parseInt(document.getElementById('eA').value)||0));
+  S.audit=Math.min(65,Math.max(0,parseInt(document.getElementById('eAu').value)||0));
+  S.dt=Math.min(85,Math.max(0,parseInt(document.getElementById('eDt').value)||0));
+  S.idt=Math.min(45,Math.max(0,parseInt(document.getElementById('eId').value)||0));
+  save();render();goP('home');
+}
+function openReset(){document.getElementById('rstOv').classList.add('open');}
+function closeReset(){document.getElementById('rstOv').classList.remove('open');}
+function confirmReset(){S={...DEF};save();closeReset();render();}
+function goP(p){
+  document.querySelectorAll('.pg').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(e=>e.classList.remove('active'));
+  document.getElementById('pg-'+p).classList.add('active');
+  document.getElementById('nb-'+p).classList.add('active');
+}
+load();
+</script>
+</body>
+</html>
